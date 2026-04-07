@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Snake</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #1a2f1a;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: #e8f5e9;
+      touch-action: none;
+    }
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      opacity: 0.9;
+    }
+    .wrap {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 0 0 3px #2d5a27;
+    }
+    #game {
+      display: block;
+      background: #2d5016;
+    }
+    .hud {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      font-size: 14px;
+      font-weight: 700;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+    }
+    .hud span { color: #fff8e1; }
+    .muted-hint {
+      margin-top: 0.75rem;
+      font-size: 12px;
+      opacity: 0.65;
+    }
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,20,0,0.75);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      pointer-events: auto;
+    }
+    .overlay.visible { display: flex; }
+    .overlay h2 { font-size: 1.75rem; }
+    .overlay p { opacity: 0.9; }
+    .overlay button {
+      margin-top: 0.5rem;
+      padding: 12px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      background: #4caf50;
+      color: #0d1f0d;
+      cursor: pointer;
+    }
+    .overlay button:hover { filter: brightness(1.08); }
+  </style>
+</head>
+<body>
+  <h1>Snake</h1>
+  <div class="wrap">
+    <canvas id="game" width="400" height="400" aria-label="Snake game board"></canvas>
+    <div class="hud">
+      <span id="scoreHud">Score: 0</span>
+      <span id="highHud">High: 0</span>
+    </div>
+    <div class="overlay" id="pauseOverlay">
+      <h2>Paused</h2>
+      <p>Press Space or P to resume</p>
+    </div>
+    <div class="overlay" id="gameOverOverlay">
+      <h2>Game Over</h2>
+      <p id="finalScore">Score: 0</p>
+      <button type="button" id="restartBtn">Play Again</button>
+    </div>
+  </div>
+  <p class="muted-hint">Arrows / WASD · Space or P to pause · M to mute · F fullscreen · Swipe on touch</p>
+  <script src="game.js"></script>
+</body>
+</html>
